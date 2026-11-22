@@ -45,10 +45,10 @@ RUN case "${TARGETARCH:-amd64}" in \
 
 # Unprivileged user. The media/ directory is not included in the image (see .dockerignore),
 # so we create it: the named volume inherits the owner and writes from app work.
-RUN useradd --create-home --uid 1000 app \
+RUN useradd --create-home --uid 1000 appuser \
     && mkdir -p /app/media/profile_pics \
-    && chown -R app:app /app
-USER app
+    && chown -R appuser:appuser /app
+USER appuser
 
 EXPOSE 8000
 
