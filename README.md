@@ -4,7 +4,7 @@ FastAPI blog with async SQLAlchemy/PostgreSQL and Alembic, JWT/argon2 auth, Jinj
 
 ## Running via Docker Compose
 
-The project uses two compose files: `docker-compose.dev.yaml` (dev) and `docker-compose.yaml` (prod). The dev file has a non-standard name, so it must be specified explicitly with `-f`.
+The project uses two compose files: `docker-compose.dev.yaml` (dev, with a local `db` container) and `docker-compose.yaml` (prod, app only — the database runs on a separate server and is reached via `DATABASE_URL`). The dev file has a non-standard name, so it must be specified explicitly with `-f`.
 
 ### Dev mode (with auto-reload)
 
@@ -19,6 +19,8 @@ docker compose -f docker-compose.dev.yaml up -d --build
 ```
 
 ### Prod mode
+
+The database is external: set `DATABASE_URL` in `.env` to the DB server address before starting.
 
 ```bash
 docker compose up -d --build
@@ -35,20 +37,21 @@ The application will be available at: [http://localhost:8000](http://localhost:8
 
 ## PostgreSQL
 
-Credentials are in `.env`: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`. The application itself uses `DATABASE_URL`.
+In dev, credentials are in `.env`: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`. The application itself uses `DATABASE_URL`.
 
-Inside the container:
+Inside the dev container:
 
 ```bash
-docker compose exec db psql -U <POSTGRES_USER> -d <POSTGRES_DB>                      # prod
-docker compose -f docker-compose.dev.yaml exec db psql -U <POSTGRES_USER> -d <POSTGRES_DB>  # dev
+docker compose -f docker-compose.dev.yaml exec db psql -U <POSTGRES_USER> -d <POSTGRES_DB>
 ```
 
-From the host (port 5432 is published):
+From the host in dev (port 5432 is published):
 
 ```bash
 psql -h localhost -U <POSTGRES_USER> -d <POSTGRES_DB>
 ```
+
+In prod there is no `db` service: connect to the external DB server using the credentials from its own configuration (`DATABASE_URL` in `.env`).
 
 In `psql`: `\l` — databases, `\dt` — tables, `\q` — exit.
 

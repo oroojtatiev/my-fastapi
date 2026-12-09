@@ -4,7 +4,7 @@
 
 - Do NOT add or change anything without being explicitly asked.
 - Do NOT invent structure or patterns — follow FastAPI official documentation.
-- Choose PROD-like solutions with using Docker
+- Choose PROD-like solutions.
 - Follow `uv` documentation for package management.
 - Answer in the same language as the previous question.
 - Keep useful answers short, dense and to the point: no extra detail, but preserve the full meaning.
